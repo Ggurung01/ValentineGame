@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine’s Day Magic 💖</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+  animation: bgPulse 8s ease-in-out infinite alternate;
+}
+@keyframes bgPulse {
+  0% { background: linear-gradient(to bottom, #ff9a9e, #fad0c4); }
+  50% { background: linear-gradient(to bottom, #ffe6f0, #fbc1cc); }
+  100% { background: linear-gradient(to bottom, #ff9a9e, #fad0c4); }
+}
+
+.container { z-index: 2; padding: 20px; }
+h1 { color: #b30047; font-size: 2rem; }
+h2 { color: #800033; font-size: 1.2rem; }
+p { color: #5a0022; }
+.countdown { margin-top: 10px; font-weight: bold; }
+.buttons { margin-top: 25px; position: relative; width: 280px; height: 140px; margin-left: auto; margin-right: auto; }
+button { padding: 12px 24px; font-size: 18px; border-radius: 12px; border: none; cursor: pointer; }
+#yes { background: #ff3366; color: white; }
+#no { background: #555; color: white; position: absolute; }
+
+.heart { position: absolute; bottom: -20px; font-size: 22px; animation: float 6s linear infinite; opacity: 0.8; cursor: pointer; }
+@keyframes float { 0% { transform: translateY(0) scale(1); opacity:1; } 50% { transform: translateY(-50vh) scale(1.2); } 100% { transform: translateY(-110vh) scale(1); opacity:0; } }
+
+.confetti, .firework, .loveHeart, .kissing, .quote { position:absolute; pointer-events:none; z-index:999; }
+.confetti { border-radius:50%; opacity:0.9; }
+.firework { width:4px; height:4px; border-radius:50%; }
+.loveHeart { font-size:18px; color:#ff3366; opacity:0.9; animation: rise 5s linear infinite; }
+.kissing { width:60px; height:60px; animation: kissFloat 6s linear forwards; }
+.quote { font-size:18px; color:#ff3366; font-weight:bold; opacity:0.8; white-space:nowrap; }
+
+@keyframes rise { 0%{transform:translateY(0) scale(1);}50%{transform:translateY(-150px) scale(1.2);}100%{transform:translateY(-300px) scale(1);} }
+@keyframes kissFloat { 0%{transform:translateY(0) scale(1); opacity:1;} 100%{transform:translateY(-300px) scale(1.2); opacity:0;} }
+
+.gift-box { width: 100px; height: 100px; background: #ff3366; border-radius: 10px; position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%); cursor: pointer; z-index:1000; transition: transform 0.5s ease; }
+.gift-lid { width: 100px; height: 20px; background: #cc0044; position: absolute; top: 0; left: 0; border-radius: 10px 10px 0 0; transform-origin: top center; transition: transform 1s ease; }
+.final-message { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:28px; color:#ff3366; display:none; z-index:1001; text-align:center; }
+.click-label { position:absolute; left:50%; bottom:160px; transform:translateX(-50%); font-size:20px; color:#fff; font-weight:bold; text-shadow:0 0 5px #ff3366; }
+
+@media (max-width:600px){ h1{font-size:1.6rem;} h2{font-size:1.1rem;} button{font-size:16px;} }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Sarita 💖</h1>
+<h2>My Sweet Potato 🥔💕</h2>
+<p>In a world full of maybes,<br> you are my always 🌸</p>
+<div class="countdown" id="countdown"></div>
+<h1>Will you be my Valentine?</h1>
+<div class="buttons">
+<button id="yes" onclick="yesClicked()">YES ❤️</button>
+<button id="no" onmouseover="moveNo()" ontouchstart="moveNo()">NO 😒</button>
+</div>
+</div>
+
+<script>
+/* NO BUTTON */
+let noMoves = 0;
+function moveNo() {
+  const noBtn = document.getElementById("no");
+  noBtn.style.left = Math.random() * 220 + "px";
+  noBtn.style.top = Math.random() * 100 + "px";
+  noMoves++;
+  if (noMoves > 6) noBtn.innerText = "Okay okay 😴";
+  if (noMoves > 10) noBtn.innerText = "You win 😒";
+}
+
+/* FLOATING HEARTS */
+const heartColors = ["💖","❤️","💜","💙","💛"];
+let heartIndex = 0;
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = heartColors[heartIndex];
+  heart.onclick = () => { heartIndex = (heartIndex + 1) % heartColors.length; heart.innerHTML = heartColors[heartIndex]; };
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random()*5 + 5) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}, 800);
+
+/* COUNTDOWN */
+const countdownEl = document.getElementById("countdown");
+const targetDate = new Date("February 14, 2026 00:00:00").getTime();
+setInterval(() => {
+  const now = new Date().getTime();
+  const distance = targetDate - now;
+  if (distance <= 0) { countdownEl.innerHTML = "Happy Valentine’s Day 💖🥔"; return; }
+  const days = Math.floor(distance / (1000*60*60*24));
+  const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+  const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+  countdownEl.innerHTML = `Counting moments until Valentine’s Day 💌<br>${days} days ${hours} hrs ${minutes} mins`;
+}, 1000);
+
+/* YES CLICK */
+function yesClicked() {
+  document.body.innerHTML = `
+    <div style="padding:20px;text-align:center;">
+      <h1>Yayyyy 💕</h1>
+      <h2>Sarita, I choose you.</h2>
+      <p id="promise" style="margin-top:20px;font-size:18px;"></p>
+      <p style="margin-top:20px;">Happy Valentine’s Day,<br> my Sweet Potato 🥔💖</p>
+    </div>
+  `;
+
+  const promises = [
+    "I promise to listen 🌸",
+    "I promise to respect you 💖",
+    "I promise to choose you 🥔",
+    "I promise to try, every day ❤️"
+  ];
+  let i = 0;
+  const promiseEl = document.getElementById("promise");
+
+  function typePromise(text, index=0) {
+    if (index < text.length) {
+      promiseEl.innerHTML += text.charAt(index);
+      setTimeout(() => typePromise(text, index+1), 50);
+    } else {
+      promiseEl.innerHTML += "<br>";
+      setTimeout(() => {
+        i++;
+        if (i < promises.length) typePromise(promises[i]);
+        else startMagicEffects();
+      }, 500);
+    }
+  }
+  typePromise(promises[i]);
+
+  function startMagicEffects() {
+    const quotes = [
+      "You are my forever 💖",
+      "Love you to the moon and back 🌙",
+      "My heart is yours ❤️",
+      "Together is my favorite place 🥰"
+    ];
+
+    // Floating quotes
+    setInterval(() => {
+      const q = document.createElement("div");
+      q.className = "quote";
+      q.innerText = quotes[Math.floor(Math.random()*quotes.length)];
+      q.style.left = Math.random() * window.innerWidth + "px";
+      q.style.top = Math.random() * window.innerHeight + "px";
+      document.body.appendChild(q);
+
+      let moveX = (Math.random()*2 - 1) * 0.5;
+      let moveY = (Math.random()*2 - 1) * 0.5;
+      let fade = 0;
+
+      const anim = setInterval(() => {
+        fade += 0.01;
+        q.style.top = (parseFloat(q.style.top) + moveY) + "px";
+        q.style.left = (parseFloat(q.style.left) + moveX) + "px";
+        q.style.opacity = 1 - fade;
+        if (fade >= 1) { q.remove(); clearInterval(anim); }
+      }, 50);
+    }, 1000);
+
+    const colors=["#ff3366","#ffcc33","#33ccff","#cc33ff","#ff6699","#33ff77"];
+
+    function createConfetti() {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+      c.style.left = Math.random() * window.innerWidth + "px";
+      c.style.top = "-10px";
+      const size = Math.random()*12+8;
+      c.style.width = size + "px";
+      c.style.height = size + "px";
+      document.body.appendChild(c);
+
+      let angle = Math.random()*Math.PI - Math.PI/2;
+      let speed = Math.random()*4+2;
+      let rotation = Math.random()*360;
+
+      const fall = setInterval(() => {
+        const top = parseFloat(c.style.top);
+        const left = parseFloat(c.style.left);
+        c.style.top = top + speed + "px";
+        c.style.left = left + Math.sin(angle)*2 + "px";
+        rotation += 5;
+        c.style.transform = `rotate(${rotation}deg)`;
+        if (top > window.innerHeight) { c.remove(); clearInterval(fall); }
+      }, 20);
+    }
+
+    function createFirework() {
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight/2 + 50;
+      for (let i=0;i<20;i++){
+        const f = document.createElement("div");
+        f.className = "firework";
+        f.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+        f.style.left = x + "px";
+        f.style.top = y + "px";
+        document.body.appendChild(f);
+        const angle = (Math.PI*2/20)*i;
+        let dist=0;
+        const speed = Math.random()*5+3;
+        const fw = setInterval(()=>{
+          dist += speed;
+          f.style.left = x + Math.cos(angle)*dist + "px";
+          f.style.top = y + Math.sin(angle)*dist + "px";
+          if(dist>100){ f.remove(); clearInterval(fw); }
+        },20);
+      }
+    }
+
+    function createLoveHeart() {
+      const lh = document.createElement("div");
+      lh.className = "loveHeart";
+      lh.innerHTML="❤️";
+      lh.style.left = Math.random()*window.innerWidth + "px";
+      lh.style.bottom = "-20px";
+      document.body.appendChild(lh);
+      setTimeout(()=>lh.remove(),5000);
+    }
+
+    function createKiss() {
+      const k = document.createElement("img");
+      k.className="kissing";
+      k.src="https://i.imgur.com/0vQjK2E.gif";
+      k.style.left = Math.random()*window.innerWidth + "px";
+      k.style.bottom="-50px";
+      document.body.appendChild(k);
+      setTimeout(()=>k.remove(),6000);
+    }
+
+    setInterval(()=>{
+      if(Math.random()<0.15) createConfetti();
+      if(Math.random()<0.03) createFirework();
+      if(Math.random()<0.05) createLoveHeart();
+      if(Math.random()<0.03) createKiss();
+    }, 50);
+
+    /* GIFT BOX */
+    const giftBox = document.createElement("div");
+    giftBox.className="gift-box";
+    const lid = document.createElement("div");
+    lid.className="gift-lid";
+    giftBox.appendChild(lid);
+    document.body.appendChild(giftBox);
+
+    const clickLabel = document.createElement("div");
+    clickLabel.className="click-label";
+    clickLabel.innerText="Click Me! 🎁";
+    document.body.appendChild(clickLabel);
+
+    const finalMsg = document.createElement("div");
+    finalMsg.className="final-message";
+    finalMsg.innerText="Will you be the part of my life? SOLTINI!";
+    document.body.appendChild(finalMsg);
+
+    giftBox.onclick = () => {
+      lid.style.transform="rotateX(120deg)";
+      giftBox.style.transform="translateX(-50%) scale(0.9)";
+      clickLabel.style.display="none";
+      setTimeout(()=>{ finalMsg.style.display="block"; }, 1200);
+    };
+  }
+}
+</script>
+</body>
+</html>
